@@ -43,6 +43,54 @@ Stop Simulation: Click the “Stop Simulation” button to end the test.
 Save Circuit: Click “Save” to store your design and code for future use or presentation.
 
 ## Code:
+
+#define trigPin 3
+#define echoPin 2
+
+long duration;
+float distance;
+
+void setup()
+{
+    pinMode(trigPin, OUTPUT);
+    pinMode(echoPin, INPUT);
+
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+
+    digitalWrite(trigPin, LOW);
+
+    duration = pulseIn(echoPin, HIGH, 30000);
+
+    if (duration == 0)
+    {
+        Serial.println("Object not detected");
+    }
+    else
+    {
+        distance = (duration * 0.0343) / 2;
+
+        Serial.print("Distance: ");
+        Serial.print(distance);
+        Serial.println(" cm");
+    }
+
+    delay(500);
+}
+
 ## Output:
+Distance: 10.25 cm
+Distance: 15.48 cm
+Distance: 20.12 cm
+Distance: 25.63 cm
+Distance: 30.21 cm
 ## Result:
 The simulation successfully measured the distance between the ultrasonic sensor HC-SR04 and the object. The real-time distance values were accurately displayed on the serial monitor in centimeters.
